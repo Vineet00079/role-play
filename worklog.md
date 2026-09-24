@@ -69,3 +69,26 @@ Stage Summary:
 - The app now uses ONLY the official z-ai-web-dev-sdk (GLM-4.5, temp 0.8 set by routes). Pollinations is gone from the codebase.
 - Quotas/caps/limits are experientially nonexistent: no usage counting, no refusal paths, no concurrency/QPS caps; upstream 429s are absorbed invisibly by patient unlimited-attempt retries; worst case during a sustained upstream window is an in-world "the world pauses — try again in a few seconds" line that never mentions limits, with fast-feedback mode and automatic full recovery.
 - Verified by 8-way simultaneous burst (8/8 real content), live 429 absorption logs, ai-status truthfulness, and desktop+mobile browser E2E with zero console errors.
+
+---
+Task ID: 11
+Agent: main
+Task: Stop AI from auto-introducing new characters on Continue — make story flow with the existing cast unless the user explicitly summons a new character.
+
+Work Log:
+- Diagnosed root cause across 3 prompt surfaces that all pushed the AI to spawn new NPCs:
+  1. CONTINUE_DIRECTIVE (roleplay-system.ts) said "Introduce at least one NEW development: an event, an NPC acting on their own agenda, an ARRIVAL..." → AI read "arrival" as "spawn new named NPC".
+  2. ROLEPLAY_SYSTEM_PROMPT CREATIVITY & VARIETY LAW said "Introduce motion: new micro-events, NPC agendas colliding, complications the user didn't script."
+  3. anti-repetition.ts CONTINUATION section said "introduce at least one development... an NPC acting on their own agenda, an arrival, a secret surfacing".
+- Fixed all three:
+  1. Rewrote CONTINUE_DIRECTIVE: STORY FLOW FIRST; "DO NOT INTRODUCE A NEW CHARACTER unless the story has a concrete, pressing reason for one"; "Continue is NOT a cue to spawn a new named NPC — most continuations should use ZERO new characters".
+  2. Added a new top-level "STORY FLOW LAW — DO NOT SPAWN NEW CHARACTERS BY DEFAULT" section to ROLEPLAY_SYSTEM_PROMPT with 3 explicit allowed-conditions for new chars (user-summoned / logic-required / setup-payoff), forbidden reflex patterns ("a stranger walks in"), and explicit rule that Continue is never by itself a reason for a new character.
+  3. Softened CREATIVITY & VARIETY LAW: replaced "Introduce motion: new micro-events, NPC agendas colliding" with "Advance the scene through the EXISTING cast and threads: deepen a relationship, surface a secret, land a consequence, shift the mood, change the weather, complicate a plan, break a silence."
+  4. Rewrote anti-repetition CONTINUATION section: "ADVANCE THE CURRENT SCENE with the EXISTING CAST — let an established character speak or act, land a consequence of something already set up, deepen a mood, surface a secret, shift the texture... DO NOT introduce a new character unless the user explicitly summoned one or the scene's logic absolutely requires it."
+  5. Updated TIME-SKIP and REPEATED SCENE JUMP directives to also say "Advance with the EXISTING cast — do NOT spawn a new named NPC unless...".
+  6. Added a "STORY FLOW: do NOT introduce a new character..." reminder to USER_MESSAGE_WRAPPER so it is reinforced on every user turn, not just Continue.
+- LIVE-VERIFIED via scripts/test-continue-no-new-chars.mjs: 3 consecutive Continue clicks on a one-NPC scene (Marcus the barkeep). Result: 3/3 PASS — zero new named characters across all three continues. The AI flowed the scene forward using only Marcus (leaning, mentioning a new bourbon, offering a pour, drumming fingers, describing the bottle) and ended each beat where the user must act. No "a stranger walks in", no extra patron, no Officer Reyes / Eleanor / Sarah spawning.
+- src/ lint clean. Dev server (PID 1573, daemonized) picked up HMR changes — every POST /api/chat 200 with millisecond recompiles.
+
+Stage Summary:
+- The "auto character introduced on Continue" bug is fixed. Continue now means "flow the scene forward with who is already on stage" — zero new NPCs unless the user explicitly summons one or the scene's logic absolutely requires it. Verified with a 3-continue live test against GLM-4.5: all 3 continues used only the existing cast (Marcus). Story flow is preserved: the scene still moves (consequences, mood shifts, new dialogue, texture changes), just without spawning strangers.
