@@ -1,0 +1,871 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   DARK THEME IS THE DEFAULT (role-play uses a dark, intimate palette)
+   ───────────────────────────────────────────────────────────────── */
+:root {
+  --radius: 0.5rem;
+
+  /* Deep ink background, slightly warm */
+  --background: oklch(0.13 0.008 270);
+  --foreground: oklch(0.96 0.005 60);
+
+  --card: oklch(0.17 0.008 270);
+  --card-foreground: oklch(0.96 0.005 60);
+
+  --popover: oklch(0.16 0.008 270);
+  --popover-foreground: oklch(0.96 0.005 60);
+
+  /* Warm amber primary — like firelight */
+  --primary: oklch(0.78 0.12 75);
+  --primary-foreground: oklch(0.18 0.02 270);
+
+  --secondary: oklch(0.22 0.01 270);
+  --secondary-foreground: oklch(0.96 0.005 60);
+
+  --muted: oklch(0.20 0.008 270);
+  --muted-foreground: oklch(0.62 0.012 270);
+
+  --accent: oklch(0.26 0.015 270);
+  --accent-foreground: oklch(0.96 0.005 60);
+
+  --destructive: oklch(0.65 0.20 25);
+
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.78 0.12 75);
+
+  --chart-1: oklch(0.78 0.12 75);
+  --chart-2: oklch(0.65 0.20 25);
+  --chart-3: oklch(0.55 0.15 200);
+  --chart-4: oklch(0.60 0.18 320);
+  --chart-5: oklch(0.70 0.15 150);
+
+  --sidebar: oklch(0.16 0.008 270);
+  --sidebar-foreground: oklch(0.96 0.005 60);
+  --sidebar-primary: oklch(0.78 0.12 75);
+  --sidebar-primary-foreground: oklch(0.18 0.02 270);
+  --sidebar-accent: oklch(0.22 0.01 270);
+  --sidebar-accent-foreground: oklch(0.96 0.005 60);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.78 0.12 75);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   ROLE-PLAY APP LAYOUT
+   ───────────────────────────────────────────────────────────────── */
+.rp-root {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -20%, oklch(0.22 0.02 280 / 0.6), transparent),
+    radial-gradient(ellipse 60% 50% at 100% 120%, oklch(0.20 0.015 30 / 0.35), transparent),
+    var(--background);
+  color: var(--foreground);
+  position: relative;
+}
+
+/* Subtle starfield texture for atmosphere */
+.rp-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, oklch(0.9 0 0 / 0.18), transparent),
+    radial-gradient(1px 1px at 70% 60%, oklch(0.9 0 0 / 0.12), transparent),
+    radial-gradient(1px 1px at 40% 80%, oklch(0.9 0 0 / 0.10), transparent),
+    radial-gradient(1px 1px at 85% 25%, oklch(0.9 0 0 / 0.15), transparent),
+    radial-gradient(1px 1px at 10% 90%, oklch(0.9 0 0 / 0.10), transparent);
+  background-size: 100% 100%;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* ── Header ── */
+.rp-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: oklch(0.15 0.008 270 / 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+}
+.rp-header-left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.rp-header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.rp-header-center {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: center;
+}
+.rp-header-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--foreground);
+}
+.rp-header-title svg {
+  color: var(--primary);
+}
+.rp-header-world {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: oklch(0.18 0.008 270 / 0.6);
+}
+.rp-header-world svg {
+  color: var(--primary);
+}
+.rp-header-new,
+.rp-header-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: transparent;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.rp-header-new:hover,
+.rp-header-reset:hover {
+  color: var(--foreground);
+  background: var(--accent);
+  border-color: oklch(0.5 0 0 / 0.25);
+}
+
+/* ── Main layout ── */
+.rp-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+  z-index: 1;
+}
+.rp-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.4 0 0 / 0.4) transparent;
+}
+.rp-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.rp-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rp-scroll::-webkit-scrollbar-thumb {
+  background-color: oklch(0.4 0 0 / 0.35);
+  border-radius: 3px;
+}
+.rp-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: oklch(0.5 0 0 / 0.5);
+}
+
+.rp-thread {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── Messages ── */
+.rp-msg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  transition: background 0.15s ease;
+}
+.rp-msg:hover {
+  background: oklch(0.18 0.008 270 / 0.35);
+}
+
+.rp-msg-user {
+  align-self: flex-end;
+  align-items: flex-end;
+  max-width: 92%;
+  margin-left: auto;
+}
+.rp-msg-user .rp-msg-body {
+  background: oklch(0.22 0.015 280 / 0.7);
+  border: 1px solid oklch(0.45 0.02 280 / 0.25);
+  border-radius: 0.625rem 0.625rem 0.25rem 0.625rem;
+  padding: 0.6rem 0.85rem;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: manual;
+}
+
+.rp-msg-assistant {
+  align-self: flex-start;
+  max-width: 92%;
+}
+.rp-msg-assistant .rp-msg-body {
+  padding: 0.25rem 0.5rem;
+  color: var(--foreground);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* ── Content (narration vs dialogue) ── */
+/*
+ * IMPORTANT: Do NOT use `hyphens: auto` — it auto-inserts a `-` at the
+ * end of every wrapped line, which looks like the AI is breaking words.
+ * Also avoid `word-break: break-word` (legacy non-standard) which can
+ * split words mid-character. Use `overflow-wrap: anywhere` instead,
+ * which only wraps when a word genuinely cannot fit.
+ */
+.rp-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: manual;
+}
+.rp-content-user {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.rp-content-assistant {
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.rp-narration {
+  display: inline;
+  font-style: italic;
+  color: oklch(0.58 0.012 270);
+  font-weight: 400;
+  opacity: 0.92;
+}
+.rp-dialogue {
+  display: inline;
+  font-style: normal;
+  font-weight: 600;
+  color: oklch(0.95 0.04 75);
+  letter-spacing: 0.005em;
+  text-shadow: 0 0 12px oklch(0.78 0.12 75 / 0.18);
+}
+
+/* Streaming caret */
+.rp-caret {
+  animation: rp-blink 1s steps(2, start) infinite;
+  border-radius: 1px;
+  vertical-align: text-bottom;
+}
+@keyframes rp-blink {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Typing dots */
+.rp-dot-1,
+.rp-dot-2,
+.rp-dot-3 {
+  animation: rp-typing 1.2s ease-in-out infinite;
+}
+.rp-dot-2 {
+  animation-delay: 0.2s;
+}
+.rp-dot-3 {
+  animation-delay: 0.4s;
+}
+@keyframes rp-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+/* ── Action icons (tiny, hover-only) ── */
+.rp-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.1rem 0.25rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  margin-top: 0.15rem;
+}
+.rp-msg:hover .rp-actions {
+  opacity: 1;
+}
+.rp-actions-user {
+  justify-content: flex-end;
+}
+.rp-msg-user .rp-actions {
+  margin-right: 0.25rem;
+}
+.rp-action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.3rem;
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: all 0.12s ease;
+  padding: 0;
+}
+.rp-action-icon:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+.rp-action-icon:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.rp-action-icon:disabled:hover {
+  background: transparent;
+  color: var(--muted-foreground);
+}
+.rp-spin {
+  animation: rp-spin 1s linear infinite;
+  display: inline-flex;
+}
+@keyframes rp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Inline edit ── */
+.rp-edit-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  min-width: 280px;
+}
+.rp-edit-textarea {
+  width: 100%;
+  resize: none;
+  background: oklch(0.18 0.008 270);
+  border: 1px solid oklch(0.5 0.02 280 / 0.4);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--foreground);
+  outline: none;
+  min-height: 2.5rem;
+  font-family: inherit;
+}
+.rp-edit-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px oklch(0.78 0.12 75 / 0.15);
+}
+.rp-edit-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.rp-edit-save {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.3rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.rp-edit-save:hover {
+  opacity: 0.88;
+}
+.rp-edit-hint-text {
+  font-size: 0.65rem;
+  color: var(--muted-foreground);
+  letter-spacing: 0.02em;
+}
+
+/* ── Chat input ── */
+.rp-input-area {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem 0.75rem;
+  background: linear-gradient(
+    to top,
+    var(--background) 60%,
+    transparent
+  );
+  position: relative;
+  z-index: 5;
+}
+.rp-input-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.rp-input-shell {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  background: oklch(0.18 0.008 270 / 0.85);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  padding: 0.3rem 0.35rem 0.3rem 0.85rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.rp-input-shell:focus-within {
+  border-color: oklch(0.55 0.02 280 / 0.5);
+  box-shadow: 0 0 0 2px oklch(0.78 0.12 75 / 0.1);
+}
+.rp-input {
+  flex: 1;
+  resize: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--foreground);
+  padding: 0.4rem 0;
+  min-height: 1.4rem;
+  max-height: 240px;
+  font-family: inherit;
+}
+.rp-input::placeholder {
+  color: oklch(0.55 0.01 270);
+}
+.rp-input:disabled {
+  opacity: 0.5;
+}
+.rp-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+.rp-send:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: scale(1.04);
+}
+.rp-send:disabled {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  cursor: not-allowed;
+}
+.rp-send-stop {
+  background: var(--destructive);
+  color: oklch(0.98 0 0);
+}
+.rp-input-hint {
+  text-align: center;
+  font-size: 0.62rem;
+  color: var(--muted-foreground);
+  letter-spacing: 0.02em;
+  padding: 0 0.5rem;
+}
+
+/* ── World setup screen ── */
+.rp-setup {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  position: relative;
+  z-index: 1;
+}
+.rp-setup-card {
+  width: 100%;
+  max-width: 580px;
+  background: oklch(0.16 0.008 270 / 0.75);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 1px 0 oklch(1 0 0 / 0.04) inset,
+    0 30px 60px -20px oklch(0 0 0 / 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.rp-setup-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.rp-setup-orb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(
+    135deg,
+    oklch(0.78 0.12 75 / 0.25),
+    oklch(0.55 0.15 280 / 0.25)
+  );
+  border: 1px solid oklch(0.6 0.1 75 / 0.3);
+  color: var(--primary);
+}
+.rp-setup-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.rp-setup-sub {
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
+  margin: 0.15rem 0 0;
+}
+.rp-setup-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.rp-setup-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.rp-setup-label svg {
+  color: var(--primary);
+}
+/* Label row: label text + tiny AI generate button */
+.rp-setup-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+/* Tiny AI button — optional helper next to the label */
+.rp-ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem 0.5rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  border: 1px solid oklch(0.78 0.12 75 / 0.35);
+  background: oklch(0.78 0.12 75 / 0.1);
+  color: var(--primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-transform: uppercase;
+}
+.rp-ai-btn:hover:not(:disabled) {
+  background: oklch(0.78 0.12 75 / 0.22);
+  border-color: oklch(0.78 0.12 75 / 0.6);
+  box-shadow: 0 0 12px oklch(0.78 0.12 75 / 0.2);
+}
+.rp-ai-btn:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+.rp-ai-btn-busy {
+  background: oklch(0.78 0.12 75 / 0.18);
+}
+.rp-ai-spin {
+  animation: rp-ai-rotate 0.9s linear infinite;
+}
+@keyframes rp-ai-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.rp-setup-input {
+  width: 100%;
+  background: oklch(0.13 0.008 270);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.85rem;
+  color: var(--foreground);
+  outline: none;
+  font-family: inherit;
+}
+.rp-setup-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px oklch(0.78 0.12 75 / 0.12);
+}
+.rp-setup-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+.rp-preset {
+  font-size: 0.7rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.rp-preset:hover {
+  color: var(--foreground);
+  border-color: oklch(0.5 0 0 / 0.3);
+}
+.rp-preset-active {
+  background: oklch(0.78 0.12 75 / 0.18);
+  color: var(--primary);
+  border-color: oklch(0.78 0.12 75 / 0.45);
+}
+.rp-setup-textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 120px;
+  background: oklch(0.13 0.008 270);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--foreground);
+  outline: none;
+  font-family: inherit;
+}
+.rp-setup-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px oklch(0.78 0.12 75 / 0.12);
+}
+.rp-setup-textarea::placeholder {
+  color: oklch(0.5 0.01 270);
+  line-height: 1.55;
+}
+.rp-setup-help {
+  font-size: 0.68rem;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+.rp-setup-begin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  border: none;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.rp-setup-begin:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+.rp-setup-advanced-toggle {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  color: var(--muted-foreground);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.rp-setup-advanced-toggle:hover {
+  color: var(--foreground);
+}
+.rp-setup-tips {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  background: oklch(0.13 0.008 270);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 0.85rem;
+}
+.rp-setup-tips p {
+  margin: 0 0 0.5rem;
+}
+.rp-setup-tips p:last-child {
+  margin-bottom: 0;
+}
+.rp-setup-tips code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  background: oklch(0.22 0.008 270);
+  padding: 0.1rem 0.3rem;
+  border-radius: 0.25rem;
+  color: var(--primary);
+}
+.rp-setup-tips ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1rem;
+}
+.rp-setup-tips li {
+  margin-bottom: 0.25rem;
+}
+
+/* ── Mobile adjustments ── */
+@media (max-width: 640px) {
+  .rp-thread {
+    padding: 1rem 0.75rem 6rem;
+    gap: 1rem;
+  }
+  .rp-msg {
+    padding: 0.2rem 0.35rem;
+  }
+  .rp-content-assistant {
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+  .rp-input-area {
+    padding: 0.4rem 0.6rem 0.6rem;
+  }
+  .rp-setup-card {
+    padding: 1.25rem;
+    margin: 0.5rem;
+  }
+  .rp-header {
+    padding: 0.4rem 0.5rem;
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .rp-caret,
+  .rp-dot-1,
+  .rp-dot-2,
+  .rp-dot-3,
+  .rp-spin {
+    animation: none;
+  }
+  .rp-scroll {
+    scroll-behavior: auto;
+  }
+}
